@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>heres a lil something</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #1f2430; /* deep slate */
+      --bg2: #2b2f3a; /* softer */
+      --accent: #d6aef6; /* pastel purple */
+      --muted: #bfc8d6;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(214,174,246,0.06), transparent),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:min(880px,96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(3,6,15,0.6);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:24px;
+      backdrop-filter: blur(6px) saturate(1.05);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .left{
+      padding:18px 12px;
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-family: 'Playfair Display', serif;
+      font-weight:700;
+      color:var(--accent);
+      font-size:34px;
+      letter-spacing:0.2px;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color: #d8d5e8;
+      opacity:0.95;
+      font-size:15px;
+      line-height:1.45;
+    }
+
+    .apology{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:16px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: inset 0 -6px 30px rgba(0,0,0,0.35);
+      font-size:16px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .right{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+
+    .card small{opacity:0.7}
+
+    .controls{
+      display:flex;
+      gap:8px;
+      margin-top:6px;
+    }
+    .controls input[type="text"], .controls textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      background:var(--glass);
+      color:var(--muted);
+      outline:none;
+      font-size:14px;
+    }
+    .controls textarea{min-height:120px; resize:vertical}
+
+    .btn{
+      padding:10px 12px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      cursor:pointer;
+      font-weight:600;
+      transition:transform .12s ease, background .12s ease;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg, rgba(214,174,246,0.12), rgba(214,174,246,0.06));
+      border-color: rgba(214,174,246,0.25);
+      color: #fff;
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .vinyl{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:12px;
+      background:linear-gradient(180deg,#0f1220,#1b1f2a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .disc{
+      width:68%;
+      height:68%;
+      border-radius:50%;
+      background:conic-gradient(#000 0 30%, #111 30% 60%, #000 60% 100%);
+      box-shadow: inset 0 0 24px rgba(255,255,255,0.02), 0 6px 20px rgba(0,0,0,0.6);
+      display:flex;align-items:center;justify-content:center;
+      animation:spin 10s linear infinite;
+    }
+    .disc .label{width:40%;height:40%;border-radius:50%;background:linear-gradient(180deg,var(--accent), rgba(214,174,246,0.5));display:flex;align-items:center;justify-content:center;font-weight:700;color:#111;font-size:12px}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    footer{grid-column:1/-1;text-align:center;opacity:0.6;margin-top:6px;font-size:13px}
+
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .right{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="left">
+      <h1>hey I'm sorry</h1>
+      <p class="lead">I made this little page because I dont know how to comfort someone well. Take your time. Im here if you want to talk, or not seeing as i dont know you and i just hope you find that well helps you heal.</p>
+
+      <div class="apology" id="apologyText">
+        <strong id="toName"> a lil message </strong>
+        <div style="margin-top:8px">im really sorry you got dumped. i hope you feel a lil better soon:). i dont always know how to say things, so i made this website. im here for you, and im sending you a quiet cup of your favorite drink .</div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary" id="copyBtn">Copy thou arts message</button>
+        <button class="btn" id="downloadBtn">uhhh copy thy page</button>
+        <button class="btn" id="playBtn">Toggle vinyl spin</button>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="flex:1">
+          <small>To ozzy</small>
+          <input type="text" id="nameInput" placeholder="to ozzy" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <div style="flex:1">
+          <small>one more things</small>
+          <textarea id="msgInput">remember dont hurt yourself, and dont see yourself less. From 0
+          </textarea>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:auto">
+        <button class="btn primary" id="applyBtn">Apply</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="vinyl" style="margin-top:12px">
+        <div class="disc" id="disc">
+          <div class="label">lofi</div>
+        </div>
+      </div>
+    </aside>
+
+    <footer made with a keyboard and VS code ohh and rawr:3 </footer>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById('nameInput');
+    const msgInput = document.getElementById('msgInput');
+    const applyBtn = document.getElementById('applyBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const apology = document.getElementById('apologyText'); 
+    const toName = document.getElementById('toName');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const disc = document.getElementById('disc');
+    const playBtn = document.getElementById('playBtn');
+
+    applyBtn.addEventListener('click', ()=>{
+      const name = nameInput.value.trim();
+      const msg = msgInput.value.trim();
+      toName.textContent = name ? `hey ${name},` : 'a lil message';
+      apology.querySelector('div').textContent = msg || "im really sorry you got dumped. i hope you feel a lil better soon:). i dont always know how to say things, so i made this website. im here for you, and im sending you a quiet cup of your favorite drink .";
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      nameInput.value = '';
+      msgInput.value = "im really sorry you got dumped. i hope you feel a lil better soon:). i dont always know how to say things, so i made this website. im here for you, and im sending you a quiet cup of your favorite drink .";
+      applyBtn.click();
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      const text = apology.innerText.replace(/\n/g, ' ').trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=>copyBtn.textContent = 'Copy thou arts message',1400);
+      }catch(e){
+        alert('Unable to copy, your browser may block clipboard access.');
+      }
+    });
+
+    let spinning = true;
+    playBtn.addEventListener('click', ()=>{
+      spinning = !spinning;
+      disc.style.animationPlayState = spinning ? 'running' : 'paused';
+      playBtn.textContent = spinning ? 'Toggle vinyl spin' : 'Toggle vinyl spin';
+    });
+
+    
+    downloadBtn.addEventListener('click', ()=>{
+      const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rawr.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    
+    applyBtn.click();
+  </script>
+</body>
+</html>
